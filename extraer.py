@@ -29,7 +29,7 @@ client = genai.Client()  # el cliente normal
 filas = []
 for texto in correos:
     prompt = f"""Extrae los datos de este correo. Responde SOLO con un JSON con estas claves:
-proveedor (texto), producto (texto), importe_eur (número con punto decimal), urgente (true/false).
+proveedor (texto), producto (texto), importe_eur (número con punto decimal), urgente (true/false), cantidad (número entero, o null si el correo no la indica).
 
 Correo: {texto}"""
     resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
